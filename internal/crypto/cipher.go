@@ -11,7 +11,7 @@ import (
 
 	"golang.org/x/crypto/chacha20poly1305"
 
-	"github.com/multispeed-app/multispeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
 )
 
 // TagSize is the Poly1305 authentication tag size.

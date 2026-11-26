@@ -25,7 +25,7 @@ Requirements:
 - Windows administrator access for TUN experiments
 
 ```bash
-git clone https://github.com/multispeed-app/multispeed.git
+git clone https://github.com/ThrexeL/MultiSpeed.git
 cd multispeed
 go test ./...
 go vet ./...

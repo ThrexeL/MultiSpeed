@@ -5,7 +5,7 @@ import (
 	"net/netip"
 	"testing"
 
-	"github.com/multispeed-app/multispeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
 )
 
 func TestCheckSessionInfoAllowsNewSessionID(t *testing.T) {

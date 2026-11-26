@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
 )
 
 func TestResolveAddrNormalizesIPv4(t *testing.T) {

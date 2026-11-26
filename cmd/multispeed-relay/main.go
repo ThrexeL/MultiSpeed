@@ -14,9 +14,9 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/multispeed-app/multispeed/internal/config"
-	"github.com/multispeed-app/multispeed/internal/relay"
-	"github.com/multispeed-app/multispeed/internal/tun"
+	"github.com/ThrexeL/MultiSpeed/internal/config"
+	"github.com/ThrexeL/MultiSpeed/internal/relay"
+	"github.com/ThrexeL/MultiSpeed/internal/tun"
 )
 
 func main() {

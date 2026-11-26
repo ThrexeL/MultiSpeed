@@ -19,7 +19,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
 )
 
 const maxLinks = 256

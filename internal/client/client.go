@@ -13,12 +13,12 @@ import (
 	"sync/atomic"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/bond"
-	"github.com/multispeed-app/multispeed/internal/crypto"
-	"github.com/multispeed-app/multispeed/internal/packet"
-	"github.com/multispeed-app/multispeed/internal/protocol"
-	"github.com/multispeed-app/multispeed/internal/transport"
-	"github.com/multispeed-app/multispeed/internal/tun"
+	"github.com/ThrexeL/MultiSpeed/internal/bond"
+	"github.com/ThrexeL/MultiSpeed/internal/crypto"
+	"github.com/ThrexeL/MultiSpeed/internal/packet"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/transport"
+	"github.com/ThrexeL/MultiSpeed/internal/tun"
 )
 
 const (

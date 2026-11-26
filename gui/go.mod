@@ -1,9 +1,9 @@
-module github.com/multispeed-app/multispeed/gui
+module github.com/ThrexeL/MultiSpeed/gui
 
 go 1.27.0
 
 require (
-	github.com/multispeed-app/multispeed v0.0.0
+	github.com/ThrexeL/MultiSpeed v0.0.0
 	github.com/wailsapp/wails/v2 v2.17.0
 	golang.org/x/sys v0.49.0
 )
@@ -41,4 +41,4 @@ require (
 	golang.zx2c4.com/wireguard v0.0.0-20261024220952-b3bc704ef0ee // indirect
 )
 
-replace github.com/multispeed-app/multispeed => ../
+replace github.com/ThrexeL/MultiSpeed => ../

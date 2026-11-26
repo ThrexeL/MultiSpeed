@@ -17,9 +17,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/multispeed-app/multispeed/deploy"
-	"github.com/multispeed-app/multispeed/internal/config"
-	"github.com/multispeed-app/multispeed/scripts"
+	"github.com/ThrexeL/MultiSpeed/deploy"
+	"github.com/ThrexeL/MultiSpeed/internal/config"
+	"github.com/ThrexeL/MultiSpeed/scripts"
 )
 
 const (
@@ -272,45 +272,6 @@ func publicIPv4() (string, error) {
 		return addr.String(), nil
 	}
 	return "", fmt.Errorf("could not detect the public IPv4 address: %w", last)
-}
-
-// openHostFirewall opens the relay port on the host. Cloud-level firewalls are
-// separate and can only be changed by the user.
-func openHostFirewall(port int) {
-	if hasTool("ufw") {
-		if out, err := exec.Command("ufw", "status").CombinedOutput(); err == nil &&
-			strings.Contains(string(out), "Status: active") {
-			if out, err := exec.Command("ufw", "allow", fmt.Sprintf("%d/udp", port)).CombinedOutput(); err != nil {
-				fmt.Fprintf(os.Stderr, "warning: ufw allow failed: %v: %s\n", err, strings.TrimSpace(string(out)))
-			} else {
-				fmt.Printf("==> Opened UDP %d in ufw\n", port)
-			}
-		}
-	}
-	if !hasTool("iptables") {
-		return
-	}
-	check := exec.Command("iptables", "-C", "INPUT", "-p", "udp", "--dport", strconv.Itoa(port), "-j", "ACCEPT")
-	if check.Run() == nil {
-		return
-	}
-	if out, err := exec.Command("iptables", "-I", "INPUT", "1", "-p", "udp", "--dport", strconv.Itoa(port), "-j", "ACCEPT").CombinedOutput(); err != nil {
-		fmt.Fprintf(os.Stderr, "warning: could not open UDP %d in iptables: %v: %s\n", port, err, strings.TrimSpace(string(out)))
-		return
-	}
-	fmt.Printf("==> Opened UDP %d in iptables\n", port)
-	if hasTool("netfilter-persistent") {
-		if err := exec.Command("netfilter-persistent", "save").Run(); err != nil {
-			fmt.Fprintf(os.Stderr, "warning: could not persist the firewall rule: %v\n", err)
-		}
-	} else {
-		fmt.Fprintln(os.Stderr, "note: install iptables-persistent to keep this rule across reboots")
-	}
-}
-
-func hasTool(name string) bool {
-	_, err := exec.LookPath(name)
-	return err == nil
 }
 
 func serviceActive() bool {

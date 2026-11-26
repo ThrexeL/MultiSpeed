@@ -9,7 +9,7 @@ import (
 	"github.com/flynn/noise"
 	"golang.org/x/crypto/hkdf"
 
-	"github.com/multispeed-app/multispeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
 )
 
 // HandshakePrologue binds the Noise handshake to this protocol and version.

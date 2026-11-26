@@ -6,7 +6,7 @@ import (
 	"sync"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
 )
 
 // ErrNoHealthyPath is returned when no path is currently schedulable.

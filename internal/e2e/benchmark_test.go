@@ -11,14 +11,14 @@ import (
 	"testing"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/bond"
-	"github.com/multispeed-app/multispeed/internal/client"
-	"github.com/multispeed-app/multispeed/internal/crypto"
-	"github.com/multispeed-app/multispeed/internal/netsim"
-	"github.com/multispeed-app/multispeed/internal/protocol"
-	"github.com/multispeed-app/multispeed/internal/relay"
-	"github.com/multispeed-app/multispeed/internal/transport"
-	"github.com/multispeed-app/multispeed/internal/tun"
+	"github.com/ThrexeL/MultiSpeed/internal/bond"
+	"github.com/ThrexeL/MultiSpeed/internal/client"
+	"github.com/ThrexeL/MultiSpeed/internal/crypto"
+	"github.com/ThrexeL/MultiSpeed/internal/netsim"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/relay"
+	"github.com/ThrexeL/MultiSpeed/internal/transport"
+	"github.com/ThrexeL/MultiSpeed/internal/tun"
 )
 
 // BenchmarkBondedThroughput measures the end-to-end packet rate of a real

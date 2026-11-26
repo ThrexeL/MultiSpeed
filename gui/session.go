@@ -5,9 +5,9 @@ import (
 	"errors"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/client"
-	"github.com/multispeed-app/multispeed/internal/route"
-	"github.com/multispeed-app/multispeed/internal/tun"
+	"github.com/ThrexeL/MultiSpeed/internal/client"
+	"github.com/ThrexeL/MultiSpeed/internal/route"
+	"github.com/ThrexeL/MultiSpeed/internal/tun"
 )
 
 // activeSession owns the resources of one connected tunnel.

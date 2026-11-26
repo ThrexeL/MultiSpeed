@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/bond"
-	"github.com/multispeed-app/multispeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/bond"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
 )
 
 const (
@@ -290,27 +290,49 @@ func Discover() ([]PathSpec, error) {
 // InferKind guesses a link type from an interface name, or from its name and
 // OS description ("Ethernet 3 Remote NDIS Compatible Device"). USB tethering is
 // classified as cellular, because that is usually what the phone is sharing.
+//
+// The cases are ordered from specific to generic on purpose. "ethernet" and
+// "wireless" are words Windows puts in front of almost any adapter, so they are
+// tested last: otherwise a tethering adapter reported as
+// "Ethernet 4 Remote NDIS Compatible Device" reads as ethernet, a modem whose
+// vendor is "Sierra Wireless" reads as Wi-Fi, and a satellite terminal named
+// "Ethernet Inmarsat Satellite Terminal" reads as ethernet.
 func InferKind(text string) protocol.LinkKind {
 	n := strings.ToLower(text)
 	switch {
 	case strings.Contains(n, "starlink"):
 		return protocol.LinkStarlink
-	case strings.Contains(n, "wi-fi"), strings.Contains(n, "wifi"), strings.Contains(n, "wlan"), strings.Contains(n, "wireless"):
-		return protocol.LinkWiFi
-	case strings.Contains(n, "wwan"), strings.Contains(n, "cellular"), containsWord(n, "lte"), containsWord(n, "5g"), strings.Contains(n, "modem"):
-		return protocol.LinkCellular
-	case strings.Contains(n, "rndis"), strings.Contains(n, "remote ndis"),
+	case strings.Contains(n, "wwan"), strings.Contains(n, "cellular"),
+		containsWord(n, "lte"), containsWord(n, "5g"), strings.Contains(n, "modem"),
+		strings.Contains(n, "rndis"), strings.Contains(n, "remote ndis"),
 		strings.Contains(n, "tether"), strings.Contains(n, "internet sharing"),
 		strings.Contains(n, "android"), strings.Contains(n, "iphone"),
 		strings.Contains(n, "mobile device ethernet"), strings.Contains(n, "usb modem"):
 		return protocol.LinkCellular
-	case strings.Contains(n, "ethernet"), strings.HasPrefix(n, "eth"), strings.Contains(n, "enp"), strings.Contains(n, "eno"):
-		return protocol.LinkEthernet
-	case strings.Contains(n, "sat"):
+	case strings.Contains(n, "satellite"), strings.Contains(n, "inmarsat"),
+		strings.HasPrefix(n, "sat"):
 		return protocol.LinkSatellite
+	case strings.Contains(n, "wi-fi"), strings.Contains(n, "wifi"),
+		strings.Contains(n, "wlan"), strings.Contains(n, "wireless"),
+		strings.HasPrefix(n, "wlp"), strings.HasPrefix(n, "wlx"):
+		return protocol.LinkWiFi
+	case strings.Contains(n, "ethernet"), strings.HasPrefix(n, "eth"),
+		hasAnyPrefix(n, "enp", "eno", "ens", "enx", "enu", "env"):
+		return protocol.LinkEthernet
 	default:
 		return protocol.LinkUnknown
 	}
+}
+
+// hasAnyPrefix reports whether n starts with one of the given prefixes. It is
+// used for the systemd predictable interface names (enp3s0, enx<mac>, ...).
+func hasAnyPrefix(n string, prefixes ...string) bool {
+	for _, p := range prefixes {
+		if strings.HasPrefix(n, p) {
+			return true
+		}
+	}
+	return false
 }
 
 // containsWord matches a short marker only on word boundaries, so "lte" does

@@ -9,12 +9,12 @@ import (
 	"os"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/bond"
-	"github.com/multispeed-app/multispeed/internal/client"
-	"github.com/multispeed-app/multispeed/internal/config"
-	"github.com/multispeed-app/multispeed/internal/protocol"
-	"github.com/multispeed-app/multispeed/internal/transport"
-	"github.com/multispeed-app/multispeed/internal/tun"
+	"github.com/ThrexeL/MultiSpeed/internal/bond"
+	"github.com/ThrexeL/MultiSpeed/internal/client"
+	"github.com/ThrexeL/MultiSpeed/internal/config"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/transport"
+	"github.com/ThrexeL/MultiSpeed/internal/tun"
 )
 
 // preflightCheck is one preflight result shown by doctor.

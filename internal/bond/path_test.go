@@ -4,7 +4,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
 )
 
 func TestNewPathValidation(t *testing.T) {

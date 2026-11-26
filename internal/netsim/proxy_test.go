@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
 )
 
 func frame(t *testing.T, id protocol.PathID, seq uint64, payload string) []byte {

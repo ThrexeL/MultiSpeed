@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/bond"
-	"github.com/multispeed-app/multispeed/internal/relay"
+	"github.com/ThrexeL/MultiSpeed/internal/bond"
+	"github.com/ThrexeL/MultiSpeed/internal/relay"
 )
 
 func TestInitRelayRoundTrip(t *testing.T) {

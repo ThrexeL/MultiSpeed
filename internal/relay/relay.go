@@ -10,14 +10,15 @@ import (
 	"log/slog"
 	"net/netip"
 	"sync"
+	"sync/atomic"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/bond"
-	"github.com/multispeed-app/multispeed/internal/crypto"
-	"github.com/multispeed-app/multispeed/internal/packet"
-	"github.com/multispeed-app/multispeed/internal/protocol"
-	"github.com/multispeed-app/multispeed/internal/transport"
-	"github.com/multispeed-app/multispeed/internal/tun"
+	"github.com/ThrexeL/MultiSpeed/internal/bond"
+	"github.com/ThrexeL/MultiSpeed/internal/crypto"
+	"github.com/ThrexeL/MultiSpeed/internal/packet"
+	"github.com/ThrexeL/MultiSpeed/internal/protocol"
+	"github.com/ThrexeL/MultiSpeed/internal/transport"
+	"github.com/ThrexeL/MultiSpeed/internal/tun"
 )
 
 const (
@@ -88,6 +89,10 @@ type Relay struct {
 
 	done      chan struct{}
 	closeOnce sync.Once
+
+	// stats holds the published *statsSnapshot. Readers load it without a
+	// lock; only the Run goroutine stores a new value.
+	stats atomic.Pointer[statsSnapshot]
 }
 
 type session struct {
@@ -111,6 +116,7 @@ type relayPath struct {
 	id       protocol.PathID
 	endpoint netip.AddrPort
 	stats    *bond.Path
+	name     string
 
 	pingToken   uint64
 	pingSentAt  time.Time
@@ -792,7 +798,7 @@ func (s *session) addPath(id protocol.PathID, endpoint netip.AddrPort, name stri
 	if err := s.scheduler.Add(p); err != nil {
 		return nil
 	}
-	cp := &relayPath{id: id, endpoint: endpoint, stats: p, lastStatsAt: time.Now()}
+	cp := &relayPath{id: id, endpoint: endpoint, stats: p, name: name, lastStatsAt: time.Now()}
 	s.paths[id] = cp
 	s.order = append(s.order, id)
 	return cp

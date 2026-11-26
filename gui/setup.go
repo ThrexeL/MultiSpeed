@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/multispeed-app/multispeed/internal/config"
-	"github.com/multispeed-app/multispeed/internal/transport"
+	"github.com/ThrexeL/MultiSpeed/internal/config"
+	"github.com/ThrexeL/MultiSpeed/internal/transport"
 	wailsRuntime "github.com/wailsapp/wails/v2/pkg/runtime"
 )
 
@@ -81,7 +81,7 @@ func (a *App) GetSetup() SetupState {
 		NeedsSetup:  !hasProfile,
 		HasProfile:  hasProfile,
 		Profile:     profile,
-		ProfilePath: defaultProfileSavePath(),
+		ProfilePath: profileSavePath(),
 		TUN:         wintunStatus(),
 	}
 	adapters, err := discoverAdapters()
@@ -156,7 +156,7 @@ func (a *App) SaveSetup(code string, interfaces []string) (Profile, error) {
 		return Profile{}, err
 	}
 
-	path := defaultProfileSavePath()
+	path := profileSavePath()
 	if path == "" {
 		return Profile{}, errors.New("cannot determine where to save the profile")
 	}
@@ -303,12 +303,28 @@ func executableDir() (string, error) {
 	return filepath.Dir(exe), nil
 }
 
+// defaultProfileSavePath is the profile location used by the wizard. It reads
+// the process-wide user config directory, so it is not directly testable; the
+// wizard goes through profileSavePath so a test can point it at a temp dir.
 func defaultProfileSavePath() string {
 	dir, err := os.UserConfigDir()
 	if err != nil {
 		return ""
 	}
 	return filepath.Join(dir, "MultiSpeed", "client.json")
+}
+
+// profileBaseDir, when set, replaces the user config directory for the wizard.
+// Only tests set it.
+var profileBaseDir string
+
+// profileSavePath resolves where the wizard writes client.json, honoring the
+// injected base directory.
+func profileSavePath() string {
+	if profileBaseDir != "" {
+		return filepath.Join(profileBaseDir, "MultiSpeed", "client.json")
+	}
+	return defaultProfileSavePath()
 }
 
 func readZipEntry(reader *zip.Reader, name string) ([]byte, error) {

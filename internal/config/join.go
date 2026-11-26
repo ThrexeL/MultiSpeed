@@ -9,7 +9,7 @@ import (
 	"strings"
 	"unicode"
 
-	"github.com/multispeed-app/multispeed/internal/crypto"
+	"github.com/ThrexeL/MultiSpeed/internal/crypto"
 )
 
 // A join code is the compact, copy-pasteable form of a client profile. It

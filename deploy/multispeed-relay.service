@@ -1,6 +1,6 @@
 [Unit]
 Description=MultiSpeed relay
-Documentation=https://github.com/multispeed-app/multispeed/blob/main/docs/deployment.md
+Documentation=https://github.com/ThrexeL/MultiSpeed/blob/main/docs/deployment.md
 After=network-online.target
 Wants=network-online.target
 
